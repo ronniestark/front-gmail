@@ -1,1 +1,61 @@
-<p>login-page works!</p>
+<main class="auth-layout">
+  <section class="auth-card" aria-labelledby="login-title">
+    <div class="brand">
+      <mat-icon aria-hidden="true">mark_email_read</mat-icon>
+      <span>MailSort</span>
+    </div>
+
+    <h1 id="login-title">Iniciar sesión</h1>
+    <p class="subtitle muted">Clasifica tus correos de Gmail automáticamente.</p>
+
+    @if (reason() === 'expired') {
+      <p class="banner banner-info" role="status">Tu sesión expiró. Vuelve a iniciar sesión.</p>
+    } @else if (reason() === 'unauthorized') {
+      <p class="banner banner-info" role="status">Tu sesión ya no es válida. Inicia sesión de nuevo.</p>
+    }
+
+    @if (serverError(); as message) {
+      <p class="banner banner-error" role="alert">{{ message }}</p>
+    }
+
+    <form novalidate (submit)="submit($event)">
+      <mat-form-field>
+        <mat-label>Usuario</mat-label>
+        <mat-icon matPrefix aria-hidden="true">person</mat-icon>
+        <input matInput [formField]="loginForm.username" autocomplete="username" />
+        <mat-error>{{ loginForm.username().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Contraseña</mat-label>
+        <mat-icon matPrefix aria-hidden="true">lock</mat-icon>
+        <input
+          matInput
+          [formField]="loginForm.password"
+          [type]="showPassword() ? 'text' : 'password'"
+          autocomplete="current-password"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="togglePassword()"
+          [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+        >
+          <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-error>{{ loginForm.password().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+
+      <button mat-flat-button class="submit" type="submit" [disabled]="submitting()">
+        @if (submitting()) {
+          <mat-progress-spinner mode="indeterminate" [diameter]="20" aria-label="Iniciando sesión" />
+        } @else {
+          Entrar
+        }
+      </button>
+    </form>
+
+    <p class="switch">¿No tienes cuenta? <a routerLink="/register">Crear una</a></p>
+  </section>
+</main>

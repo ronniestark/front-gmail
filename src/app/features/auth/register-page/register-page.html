@@ -1,1 +1,68 @@
-<p>register-page works!</p>
+<main class="auth-layout">
+  <section class="auth-card" aria-labelledby="register-title">
+    <div class="brand">
+      <mat-icon aria-hidden="true">mark_email_read</mat-icon>
+      <span>MailSort</span>
+    </div>
+
+    <h1 id="register-title">Crear cuenta</h1>
+    <p class="subtitle muted">Esta cuenta es para la app, no es tu cuenta de Gmail.</p>
+
+    @if (serverError(); as message) {
+      <p class="banner banner-error" role="alert">{{ message }}</p>
+    }
+
+    <form novalidate (submit)="submit($event)">
+      <mat-form-field>
+        <mat-label>Usuario</mat-label>
+        <mat-icon matPrefix aria-hidden="true">person</mat-icon>
+        <input matInput [formField]="registerForm.username" autocomplete="username" />
+        <mat-error>{{ registerForm.username().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Contraseña</mat-label>
+        <mat-icon matPrefix aria-hidden="true">lock</mat-icon>
+        <input
+          matInput
+          [formField]="registerForm.password"
+          [type]="showPassword() ? 'text' : 'password'"
+          autocomplete="new-password"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="togglePassword()"
+          [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+        >
+          <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-hint>Mínimo 6 caracteres, con letras y números</mat-hint>
+        <mat-error>{{ registerForm.password().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Confirmar contraseña</mat-label>
+        <mat-icon matPrefix aria-hidden="true">lock_reset</mat-icon>
+        <input
+          matInput
+          [formField]="registerForm.confirmPassword"
+          [type]="showPassword() ? 'text' : 'password'"
+          autocomplete="new-password"
+        />
+        <mat-error>{{ registerForm.confirmPassword().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+
+      <button mat-flat-button class="submit" type="submit" [disabled]="submitting()">
+        @if (submitting()) {
+          <mat-progress-spinner mode="indeterminate" [diameter]="20" aria-label="Creando cuenta" />
+        } @else {
+          Crear cuenta
+        }
+      </button>
+    </form>
+
+    <p class="switch">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+  </section>
+</main>
