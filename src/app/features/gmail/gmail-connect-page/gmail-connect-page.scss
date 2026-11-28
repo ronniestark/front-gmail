@@ -1,0 +1,44 @@
+.connect {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  max-width: 640px;
+  padding: 2rem;
+}
+
+.google-badge {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  line-height: 1.5;
+}
+
+.cta {
+  height: 48px;
+  padding: 0 1.5rem;
+}
+
+.privacy {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.8125rem;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}

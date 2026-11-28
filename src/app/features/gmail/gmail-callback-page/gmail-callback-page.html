@@ -1,1 +1,23 @@
-<p>gmail-callback-page works!</p>
+<section class="surface-card callback" aria-live="polite">
+  @switch (status()) {
+    @case ('working') {
+      <mat-progress-spinner mode="indeterminate" [diameter]="48" aria-label="Conectando" />
+      <h1>{{ message() }}</h1>
+    }
+    @case ('success') {
+      <mat-icon class="icon success" aria-hidden="true">check_circle</mat-icon>
+      <h1>¡Listo!</h1>
+      <p>{{ message() }}</p>
+      @if (email(); as address) {
+        <p class="muted"><strong>{{ address }}</strong></p>
+      }
+      <a mat-flat-button routerLink="/dashboard">Ir al panel y sincronizar</a>
+    }
+    @case ('failed') {
+      <mat-icon class="icon failed" aria-hidden="true">error</mat-icon>
+      <h1>No se pudo conectar</h1>
+      <p role="alert">{{ message() }}</p>
+      <a mat-stroked-button routerLink="/gmail">Intentar de nuevo</a>
+    }
+  }
+</section>

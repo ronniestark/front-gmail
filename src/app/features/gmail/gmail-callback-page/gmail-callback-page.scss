@@ -1,0 +1,31 @@
+.callback {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: 480px;
+  margin: 3rem auto;
+  padding: 2.5rem 2rem;
+  text-align: center;
+
+  h1 {
+    font: var(--mat-sys-headline-small);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.icon {
+  font-size: 56px;
+  width: 56px;
+  height: 56px;
+
+  &.success {
+    color: #2e7d32;
+  }
+
+  &.failed {
+    color: var(--mat-sys-error);
+  }
+}
