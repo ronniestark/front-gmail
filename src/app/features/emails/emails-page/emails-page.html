@@ -1,1 +1,57 @@
-<p>emails-page works!</p>
+<app-page-header heading="Correos" [subheading]="subheading()" />
+
+<nav class="filters" aria-label="Filtrar por categoría">
+  <a
+    class="filter"
+    routerLink="/emails"
+    [class.active]="!selected()"
+    [attr.aria-current]="!selected() ? 'page' : null"
+  >
+    <mat-icon aria-hidden="true">all_inbox</mat-icon>
+    Todas
+  </a>
+  @for (c of categories; track c) {
+    <a
+      class="filter"
+      routerLink="/emails"
+      [queryParams]="{ category: c }"
+      [class.active]="selected() === c"
+      [attr.aria-current]="selected() === c ? 'page' : null"
+      [style.--accent]="meta[c].color"
+    >
+      <mat-icon aria-hidden="true">{{ meta[c].icon }}</mat-icon>
+      {{ c }}
+    </a>
+  }
+</nav>
+
+<mat-form-field class="search" subscriptSizing="dynamic">
+  <mat-label>Buscar por asunto, remitente o texto</mat-label>
+  <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+  <input matInput type="search" [formField]="searchForm.term" />
+</mat-form-field>
+
+@if (emails.isLoading()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Cargando correos" />
+}
+
+@if (emails.error()) {
+  <app-empty-state icon="cloud_off" heading="No se pudieron cargar los correos" [message]="errorMessage()">
+    <button mat-stroked-button type="button" (click)="emails.reload()">Reintentar</button>
+  </app-empty-state>
+} @else {
+  <p class="muted count" aria-live="polite">{{ filtered().length }} correo(s)</p>
+  <section class="list">
+    @for (email of filtered(); track email.id) {
+      <app-email-card [email]="email" />
+    } @empty {
+      @if (!emails.isLoading()) {
+        <app-empty-state
+          icon="inbox"
+          heading="No hay correos aquí"
+          message="Prueba otra categoría u otra búsqueda, o sincroniza desde el panel."
+        />
+      }
+    }
+  </section>
+}
