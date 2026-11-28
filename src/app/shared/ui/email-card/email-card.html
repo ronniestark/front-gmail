@@ -1,0 +1,25 @@
+<article class="email-card">
+  <div class="avatar" aria-hidden="true">{{ initials() }}</div>
+
+  <div class="content">
+    <header>
+      <span class="sender" [matTooltip]="sender().address">{{ sender().name }}</span>
+      <time [attr.datetime]="email().receivedAtUtc">{{ email().receivedAtUtc | date: 'd MMM, HH:mm' }}</time>
+    </header>
+
+    <h3 class="subject">{{ email().subject || '(Sin asunto)' }}</h3>
+    <p class="snippet">{{ email().snippet }}</p>
+
+    <footer>
+      <app-category-chip [category]="email().category" />
+      <span
+        class="source"
+        [matTooltip]="email().classifiedByRule ? 'Clasificado por una regla de palabras clave' : 'Clasificado por el modelo ML.NET'"
+      >
+        <mat-icon aria-hidden="true">{{ email().classifiedByRule ? 'rule' : 'psychology' }}</mat-icon>
+        {{ email().classifiedByRule ? 'Regla' : 'Modelo ML' }}
+      </span>
+      <app-confidence-meter [value]="email().confidence" />
+    </footer>
+  </div>
+</article>
