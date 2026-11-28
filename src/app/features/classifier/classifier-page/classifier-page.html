@@ -1,1 +1,86 @@
-<p>classifier-page works!</p>
+<app-page-header
+  heading="Probar clasificador"
+  subheading="Escribe un correo de ejemplo y mira en qué categoría lo pondría la API"
+/>
+
+<div class="layout">
+  <section class="surface-card" aria-labelledby="form-title">
+    <h2 id="form-title" class="card-title">Correo de prueba</h2>
+
+    <div class="examples" role="group" aria-label="Ejemplos">
+      <span class="muted">Ejemplos:</span>
+      @for (example of examples; track example.label) {
+        <button mat-stroked-button type="button" (click)="useExample(example)">{{ example.label }}</button>
+      }
+    </div>
+
+    @if (serverError(); as message) {
+      <p class="banner banner-error" role="alert">{{ message }}</p>
+    }
+
+    <form novalidate (submit)="submit($event)">
+      <mat-form-field>
+        <mat-label>Asunto</mat-label>
+        <input matInput [formField]="classifyForm.subject" />
+        <mat-error>{{ classifyForm.subject().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Cuerpo del correo</mat-label>
+        <textarea matInput rows="7" [formField]="classifyForm.body"></textarea>
+        <mat-hint align="end">{{ model().body.length }} / 5000</mat-hint>
+        <mat-error>{{ classifyForm.body().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+
+      @if (submitting()) {
+        <mat-progress-bar mode="indeterminate" aria-label="Clasificando" />
+      }
+
+      <div class="actions">
+        <button mat-button type="button" (click)="clear()">Limpiar</button>
+        <button mat-flat-button type="submit" [disabled]="submitting()">
+          <mat-icon>auto_awesome</mat-icon>
+          Clasificar
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="surface-card result" aria-labelledby="result-title" aria-live="polite">
+    <h2 id="result-title" class="card-title">Resultado</h2>
+
+    @if (latest(); as result) {
+      <div class="verdict" [style.--accent]="meta[result.category].color">
+        <span class="verdict-icon" aria-hidden="true">
+          <mat-icon>{{ meta[result.category].icon }}</mat-icon>
+        </span>
+        <div>
+          <p class="verdict-label">{{ result.category }}</p>
+          <p class="muted">{{ meta[result.category].description }}</p>
+        </div>
+      </div>
+      <div class="confidence">
+        <span class="muted">Confianza</span>
+        <app-confidence-meter [value]="result.confidence" />
+      </div>
+      @if (result.confidence >= 1) {
+        <p class="muted note">Confianza del 100%: probablemente lo clasificó una regla de palabras clave.</p>
+      }
+    } @else {
+      <p class="muted">Aún no has probado ningún texto.</p>
+    }
+
+    @if (history().length > 1) {
+      <h3 class="history-title">Pruebas anteriores</h3>
+      <ul class="history">
+        @for (item of history().slice(1); track item.id) {
+          <li>
+            <span class="history-subject">{{ item.subject }}</span>
+            <app-category-chip [category]="item.category" />
+            <time class="muted">{{ item.at | date: 'HH:mm:ss' }}</time>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>
