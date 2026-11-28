@@ -1,1 +1,84 @@
-<p>dashboard-page works!</p>
+<app-page-header heading="Panel" subheading="Resumen de tus correos clasificados">
+  <button mat-flat-button type="button" (click)="sync()" [disabled]="syncing()">
+    <mat-icon [class.spin]="syncing()">sync</mat-icon>
+    {{ syncing() ? 'Sincronizando…' : 'Sincronizar ahora' }}
+  </button>
+</app-page-header>
+
+@if (syncing() || emails.isLoading()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Cargando" />
+}
+
+@if (needsGmail()) {
+  <app-empty-state
+    icon="link_off"
+    heading="Aún no conectas Gmail"
+    message="Conecta una cuenta para empezar a traer y clasificar tus correos."
+  >
+    <a mat-flat-button routerLink="/gmail">Conectar Gmail</a>
+  </app-empty-state>
+}
+
+@if (emails.error()) {
+  <app-empty-state icon="cloud_off" heading="No se pudieron cargar los correos" [message]="errorMessage()">
+    <button mat-stroked-button type="button" (click)="emails.reload()">Reintentar</button>
+  </app-empty-state>
+} @else {
+  <section class="kpis" aria-label="Indicadores">
+    <article class="kpi surface-card">
+      <span class="label">Correos clasificados</span>
+      <strong>{{ stats().total }}</strong>
+    </article>
+    <article class="kpi surface-card">
+      <span class="label">Por reglas</span>
+      <strong>{{ stats().byRule }}</strong>
+    </article>
+    <article class="kpi surface-card">
+      <span class="label">Por modelo ML</span>
+      <strong>{{ stats().byModel }}</strong>
+    </article>
+    <article class="kpi surface-card">
+      <span class="label">Confianza promedio</span>
+      <strong>{{ stats().avgConfidence | percent: '1.0-0' }}</strong>
+    </article>
+  </section>
+
+  @if (lastSync(); as last) {
+    <p class="muted last-sync" role="status">
+      Última sincronización: {{ last.syncedAtUtc | date: 'short' }} · {{ last.newEmailsFetched }} revisados ·
+      {{ last.newEmailsClassified }} nuevos
+    </p>
+  }
+
+  <h2 class="section-title">Por categoría</h2>
+  <section class="categories">
+    @for (item of stats().byCategory; track item.category) {
+      <a
+        class="category-card surface-card"
+        routerLink="/emails"
+        [queryParams]="{ category: item.category }"
+        [style.--accent]="meta[item.category].color"
+        [attr.aria-label]="item.category + ': ' + item.count + ' correos'"
+      >
+        <mat-icon aria-hidden="true">{{ meta[item.category].icon }}</mat-icon>
+        <span class="name">{{ item.category }}</span>
+        <span class="count">{{ item.count }}</span>
+        <span class="bar" aria-hidden="true"><span [style.width.%]="item.share * 100"></span></span>
+      </a>
+    }
+  </section>
+
+  <div class="recent-header">
+    <h2 class="section-title">Recientes</h2>
+    <a mat-button routerLink="/emails">Ver todos</a>
+  </div>
+  <section class="recent">
+    @for (email of recent(); track email.id) {
+      <app-email-card [email]="email" />
+    } @empty {
+      @if (!emails.isLoading()) {
+        <app-empty-state icon="inbox" heading="Sin correos todavía" message="Pulsa «Sincronizar ahora» para traer tus correos." />
+      }
+    }
+  </section>
+}
