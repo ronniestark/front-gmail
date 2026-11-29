@@ -11,6 +11,7 @@ import { AuthApi } from '../../../core/auth/auth-api';
 import { AuthStore } from '../../../core/auth/auth-store';
 import { getErrorMessage } from '../../../core/http/http-error';
 import { Notifier } from '../../../core/notifications/notifier';
+import { ThemeToggle } from '../../../shared/ui/theme-toggle/theme-toggle';
 
 interface RegisterModel {
   username: string;
@@ -28,6 +29,7 @@ interface RegisterModel {
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
+    ThemeToggle,
   ],
   templateUrl: './register-page.html',
   styleUrl: '../auth-layout.scss',

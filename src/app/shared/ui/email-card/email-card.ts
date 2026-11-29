@@ -3,6 +3,7 @@ import { Component, computed, input } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
 import { EmailItem } from '../../../core/models/api.models';
+import { CATEGORY_META } from '../../../core/models/category';
 import { CategoryChip } from '../category-chip/category-chip';
 import { ConfidenceMeter } from '../confidence-meter/confidence-meter';
 
@@ -19,7 +20,12 @@ interface Sender {
 })
 export class EmailCard {
   readonly email = input.required<EmailItem>();
+  /** Versión compacta: oculta el extracto del mensaje. */
+  readonly compact = input(false);
+  /** Muestra solo la hora (cuando la lista ya agrupa los correos por día). */
+  readonly timeOnly = input(false);
 
+  protected readonly category = computed(() => CATEGORY_META[this.email().category]);
   protected readonly sender = computed(() => parseSender(this.email().from));
   protected readonly initials = computed(() =>
     this.sender()

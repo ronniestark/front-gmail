@@ -51,9 +51,11 @@ form {
   place-items: center;
   width: 56px;
   height: 56px;
-  border-radius: 16px;
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) var(--accent-text-pct), var(--accent-text-base));
   background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 16px -4px var(--accent);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
 
   mat-icon {
     font-size: 32px;
@@ -64,6 +66,7 @@ form {
 
 .verdict-label {
   font: var(--mat-sys-headline-small);
+  font-weight: 700;
 }
 
 .confidence {

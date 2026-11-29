@@ -22,10 +22,12 @@
   height: 56px;
 
   &.success {
-    color: #2e7d32;
+    color: var(--ok);
+    filter: drop-shadow(0 0 8px var(--ok));
   }
 
   &.failed {
-    color: var(--mat-sys-error);
+    color: var(--danger);
+    filter: drop-shadow(0 0 8px var(--danger));
   }
 }

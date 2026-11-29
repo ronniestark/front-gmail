@@ -25,11 +25,40 @@
   }
 </nav>
 
-<mat-form-field class="search" subscriptSizing="dynamic">
-  <mat-label>Buscar por asunto, remitente o texto</mat-label>
-  <mat-icon matPrefix aria-hidden="true">search</mat-icon>
-  <input matInput type="search" [formField]="searchForm.term" />
-</mat-form-field>
+<div class="toolbar">
+  <mat-form-field class="search" subscriptSizing="dynamic">
+    <mat-label>Buscar por asunto, remitente o texto</mat-label>
+    <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+    <input matInput type="search" [formField]="searchForm.term" />
+  </mat-form-field>
+
+  <p class="count" aria-live="polite">
+    <strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'correo' : 'correos' }}
+  </p>
+
+  <div class="density" role="group" aria-label="Densidad de la lista">
+    <button
+      type="button"
+      [class.on]="!compact()"
+      [attr.aria-pressed]="!compact()"
+      matTooltip="Vista cómoda"
+      aria-label="Vista cómoda"
+      (click)="compact.set(false)"
+    >
+      <mat-icon aria-hidden="true">view_agenda</mat-icon>
+    </button>
+    <button
+      type="button"
+      [class.on]="compact()"
+      [attr.aria-pressed]="compact()"
+      matTooltip="Vista compacta"
+      aria-label="Vista compacta"
+      (click)="compact.set(true)"
+    >
+      <mat-icon aria-hidden="true">view_headline</mat-icon>
+    </button>
+  </div>
+</div>
 
 @if (emails.isLoading()) {
   <mat-progress-bar mode="indeterminate" aria-label="Cargando correos" />
@@ -40,18 +69,30 @@
     <button mat-stroked-button type="button" (click)="emails.reload()">Reintentar</button>
   </app-empty-state>
 } @else {
-  <p class="muted count" aria-live="polite">{{ filtered().length }} correo(s)</p>
-  <section class="list">
-    @for (email of filtered(); track email.id) {
-      <app-email-card [email]="email" />
-    } @empty {
-      @if (!emails.isLoading()) {
-        <app-empty-state
-          icon="inbox"
-          heading="No hay correos aquí"
-          message="Prueba otra categoría u otra búsqueda, o sincroniza desde el panel."
-        />
-      }
+  @for (group of groups(); track group.key) {
+    <section class="day" [attr.aria-labelledby]="'day-' + group.key">
+      <h2 class="day-title" [id]="'day-' + group.key">
+        @if (group.label) {
+          <span class="day-name">{{ group.label }}</span>
+          <span class="day-date">{{ group.date | date: "d 'de' MMMM" }}</span>
+        } @else {
+          <span class="day-name">{{ group.date | date: "EEEE d 'de' MMMM" }}</span>
+        }
+        <span class="day-count">{{ group.items.length }}</span>
+      </h2>
+      <div class="list">
+        @for (email of group.items; track email.id) {
+          <app-email-card [email]="email" [compact]="compact()" [timeOnly]="true" />
+        }
+      </div>
+    </section>
+  } @empty {
+    @if (!emails.isLoading()) {
+      <app-empty-state
+        icon="inbox"
+        heading="No hay correos aquí"
+        message="Prueba otra categoría u otra búsqueda, o sincroniza desde el panel."
+      />
     }
-  </section>
+  }
 }

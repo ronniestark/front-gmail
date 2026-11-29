@@ -1,58 +1,117 @@
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
-<mat-sidenav-container class="shell">
-  <mat-sidenav
-    #drawer
-    class="sidenav"
-    [mode]="isHandset() ? 'over' : 'side'"
-    [opened]="!isHandset()"
-    [attr.role]="isHandset() ? 'dialog' : 'navigation'"
-  >
-    <div class="brand">
-      <mat-icon aria-hidden="true">mark_email_read</mat-icon>
-      <span>MailSort</span>
-    </div>
+<div
+  class="shell"
+  [class.collapsed]="!showLabels()"
+  [class.handset]="isHandset()"
+  [class.mobile-open]="mobileOpen()"
+>
+  <aside id="sidebar" class="sidebar" aria-label="Barra lateral">
+    <a class="brand" routerLink="/dashboard" aria-label="MailSort, ir al panel">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M9 2h19l2 2v18l-7 8H4l-2-2V9z" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M8 12l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+        <circle cx="24" cy="22" r="2" fill="var(--neon-2)" />
+      </svg>
+      @if (showLabels()) {
+        <span class="wordmark">MAIL<span>SORT</span></span>
+      }
+    </a>
 
-    <mat-nav-list aria-label="Menú principal">
+    <nav class="menu" aria-label="Menú principal">
       @for (item of nav; track item.path) {
         <a
-          mat-list-item
+          class="menu-item"
           [routerLink]="item.path"
-          routerLinkActive
+          routerLinkActive="active"
           #rla="routerLinkActive"
-          [activated]="rla.isActive"
           [attr.aria-current]="rla.isActive ? 'page' : null"
-          (click)="isHandset() && drawer.close()"
+          [attr.aria-label]="showLabels() ? null : item.label"
+          [matTooltip]="item.label"
+          matTooltipPosition="right"
+          [matTooltipDisabled]="showLabels()"
         >
-          <mat-icon matListItemIcon aria-hidden="true">{{ item.icon }}</mat-icon>
-          <span matListItemTitle>{{ item.label }}</span>
+          <mat-icon aria-hidden="true">{{ item.icon }}</mat-icon>
+          @if (showLabels()) {
+            <span class="label">{{ item.label }}</span>
+          }
         </a>
       }
-    </mat-nav-list>
-  </mat-sidenav>
+    </nav>
 
-  <mat-sidenav-content>
-    <mat-toolbar class="topbar">
-      @if (isHandset()) {
-        <button mat-icon-button type="button" aria-label="Abrir menú" (click)="drawer.toggle()">
-          <mat-icon>menu</mat-icon>
-        </button>
-      }
-      <span class="spacer"></span>
-      <button mat-button type="button" [matMenuTriggerFor]="userMenu">
-        <mat-icon>account_circle</mat-icon>
-        {{ auth.username() }}
+    @if (!isHandset()) {
+      <button
+        type="button"
+        class="collapse-btn"
+        (click)="toggleSidebar()"
+        [attr.aria-expanded]="!collapsed()"
+        aria-controls="sidebar"
+        [attr.aria-label]="collapsed() ? 'Expandir menú' : 'Contraer menú'"
+      >
+        <mat-icon aria-hidden="true">{{ collapsed() ? 'keyboard_double_arrow_right' : 'keyboard_double_arrow_left' }}</mat-icon>
+        @if (showLabels()) {
+          <span class="label">Contraer menú</span>
+        }
       </button>
+    }
+  </aside>
+
+  @if (isHandset() && mobileOpen()) {
+    <button type="button" class="backdrop" aria-label="Cerrar menú" (click)="closeMobile()"></button>
+  }
+
+  <div class="main-column">
+    <header class="topbar">
+      <button
+        mat-icon-button
+        type="button"
+        class="menu-toggle"
+        (click)="toggleSidebar()"
+        aria-controls="sidebar"
+        [attr.aria-expanded]="isHandset() ? mobileOpen() : !collapsed()"
+        aria-label="Mostrar u ocultar el menú"
+      >
+        <mat-icon aria-hidden="true">menu</mat-icon>
+      </button>
+
+      <h2 class="page-title">{{ pageTitle() }}</h2>
+
+      <span class="spacer"></span>
+
+      <app-theme-toggle />
+
+      <button
+        type="button"
+        class="user-btn"
+        [matMenuTriggerFor]="userMenu"
+        [attr.aria-label]="'Menú de ' + auth.username()"
+      >
+        <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+        <span class="user-name">{{ auth.username() }}</span>
+        <mat-icon class="chevron" aria-hidden="true">expand_more</mat-icon>
+      </button>
+
       <mat-menu #userMenu="matMenu" xPosition="before">
+        <div class="menu-head">
+          <span class="avatar big" aria-hidden="true">{{ initials() }}</span>
+          <div>
+            <strong>{{ auth.username() }}</strong>
+            <span class="muted">Sesión activa</span>
+          </div>
+        </div>
+        <button mat-menu-item type="button" (click)="theme.toggle()">
+          <mat-icon aria-hidden="true">{{ theme.mode() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+          <span>{{ theme.mode() === 'dark' ? 'Tema claro' : 'Tema oscuro' }}</span>
+        </button>
         <button mat-menu-item type="button" (click)="auth.logout()">
-          <mat-icon>logout</mat-icon>
+          <mat-icon aria-hidden="true">logout</mat-icon>
           <span>Cerrar sesión</span>
         </button>
       </mat-menu>
-    </mat-toolbar>
+    </header>
 
     <main id="main" class="content" tabindex="-1">
       <router-outlet />
     </main>
-  </mat-sidenav-content>
-</mat-sidenav-container>
+  </div>
+</div>

@@ -11,6 +11,7 @@ import { AuthApi } from '../../../core/auth/auth-api';
 import { AuthStore } from '../../../core/auth/auth-store';
 import { safeReturnUrl } from '../../../core/auth/safe-url';
 import { getErrorMessage } from '../../../core/http/http-error';
+import { ThemeToggle } from '../../../shared/ui/theme-toggle/theme-toggle';
 
 @Component({
   selector: 'app-login-page',
@@ -22,6 +23,7 @@ import { getErrorMessage } from '../../../core/http/http-error';
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
+    ThemeToggle,
   ],
   templateUrl: './login-page.html',
   styleUrl: '../auth-layout.scss',

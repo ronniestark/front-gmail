@@ -1,14 +1,25 @@
-<article class="email-card">
+<article class="email-card surface-card" [class.compact]="compact()" [style.--cat]="category().color">
+  <span class="rail" aria-hidden="true"></span>
+
   <div class="avatar" aria-hidden="true">{{ initials() }}</div>
 
   <div class="content">
     <header>
-      <span class="sender" [matTooltip]="sender().address">{{ sender().name }}</span>
-      <time [attr.datetime]="email().receivedAtUtc">{{ email().receivedAtUtc | date: 'd MMM, HH:mm' }}</time>
+      <span class="sender">
+        <strong class="name">{{ sender().name }}</strong>
+        @if (sender().name !== sender().address) {
+          <span class="address">{{ sender().address }}</span>
+        }
+      </span>
+      <time [attr.datetime]="email().receivedAtUtc">
+        {{ email().receivedAtUtc | date: (timeOnly() ? 'HH:mm' : 'd MMM, HH:mm') }}
+      </time>
     </header>
 
     <h3 class="subject">{{ email().subject || '(Sin asunto)' }}</h3>
-    <p class="snippet">{{ email().snippet }}</p>
+    @if (!compact()) {
+      <p class="snippet">{{ email().snippet }}</p>
+    }
 
     <footer>
       <app-category-chip [category]="email().category" />
@@ -19,7 +30,7 @@
         <mat-icon aria-hidden="true">{{ email().classifiedByRule ? 'rule' : 'psychology' }}</mat-icon>
         {{ email().classifiedByRule ? 'Regla' : 'Modelo ML' }}
       </span>
-      <app-confidence-meter [value]="email().confidence" />
+      <app-confidence-meter class="meter" [value]="email().confidence" />
     </footer>
   </div>
 </article>

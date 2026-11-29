@@ -1,8 +1,14 @@
 <main class="auth-layout">
+  <app-theme-toggle class="theme-corner" />
+
   <section class="auth-card" aria-labelledby="login-title">
     <div class="brand">
-      <mat-icon aria-hidden="true">mark_email_read</mat-icon>
-      <span>MailSort</span>
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M9 2h19l2 2v18l-7 8H4l-2-2V9z" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M8 12l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+        <circle cx="24" cy="22" r="2" fill="var(--neon-2)" />
+      </svg>
+      <span class="wordmark">MAIL<span>SORT</span></span>
     </div>
 
     <h1 id="login-title">Iniciar sesión</h1>

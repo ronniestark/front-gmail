@@ -1,28 +1,44 @@
 .email-card {
+  --cut: 12px;
   display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 0.875rem;
-  padding: 1rem 1.25rem;
-  background: var(--mat-sys-surface);
-  border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: var(--app-radius);
-  transition: box-shadow 150ms ease, border-color 150ms ease;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: 1rem 1.25rem 1rem 1.5rem;
 
   &:hover {
-    border-color: var(--mat-sys-outline);
-    box-shadow: var(--mat-sys-level1);
+    --panel-edge: var(--cat);
+    filter: drop-shadow(0 0 7px color-mix(in srgb, var(--cat) 45%, transparent));
   }
+
+  &.compact {
+    padding-block: 0.65rem;
+  }
+}
+
+// Barra lateral con el color de la categoría: se lee de un vistazo al recorrer la lista.
+.rail {
+  position: absolute;
+  left: 0;
+  top: var(--cut);
+  bottom: 0;
+  width: 3px;
+  background: var(--cat);
+  box-shadow: 0 0 10px var(--cat);
 }
 
 .avatar {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--mat-sys-primary-container);
-  color: var(--mat-sys-on-primary-container);
-  font-weight: 500;
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--cat) var(--accent-text-pct), var(--accent-text-base));
+  background: color-mix(in srgb, var(--cat) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cat) 55%, transparent);
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
 }
 
 .content {
@@ -31,26 +47,49 @@
 
 header {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
   font-size: 0.875rem;
 }
 
 .sender {
-  font-weight: 500;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.address {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-dim);
+  font-size: 0.8125rem;
+
+  @media (max-width: 719.98px) {
+    display: none;
+  }
+}
+
 time {
   flex-shrink: 0;
-  color: var(--mat-sys-on-surface-variant);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  color: var(--ink-dim);
 }
 
 .subject {
-  margin: 0.25rem 0;
+  margin: 0.2rem 0;
   font: var(--mat-sys-title-medium);
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -58,10 +97,13 @@ time {
 
 .snippet {
   margin: 0 0 0.75rem;
-  color: var(--mat-sys-on-surface-variant);
+  max-width: 90ch;
+  color: var(--ink-dim);
   font-size: 0.875rem;
+  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -70,7 +112,11 @@ footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem 1rem;
+}
+
+.compact footer {
+  margin-top: 0.35rem;
 }
 
 .source {
@@ -78,11 +124,15 @@ footer {
   align-items: center;
   gap: 0.25rem;
   font-size: 0.75rem;
-  color: var(--mat-sys-on-surface-variant);
+  color: var(--ink-dim);
 
   mat-icon {
     font-size: 16px;
     width: 16px;
     height: 16px;
   }
+}
+
+.meter {
+  margin-left: auto;
 }

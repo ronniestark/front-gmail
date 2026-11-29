@@ -17,14 +17,15 @@ export interface CategoryMeta {
   readonly description: string;
 }
 
+/** Colores neón: en el tema claro los componentes los oscurecen para mantener el contraste. */
 export const CATEGORY_META: Readonly<Record<EmailCategory, CategoryMeta>> = {
-  Trabajo: { icon: 'work', color: '#1565c0', description: 'Reuniones, proyectos y equipo' },
-  Finanzas: { icon: 'account_balance', color: '#2e7d32', description: 'Bancos, facturas y pagos' },
-  Promociones: { icon: 'local_offer', color: '#ef6c00', description: 'Ofertas y marketing' },
-  Personal: { icon: 'favorite', color: '#ad1457', description: 'Familia y amigos' },
-  Notificaciones: { icon: 'notifications', color: '#6a1b9a', description: 'Alertas de apps y servicios' },
-  Spam: { icon: 'report', color: '#c62828', description: 'Correo no deseado' },
-  Otros: { icon: 'label', color: '#546e7a', description: 'Sin categoría clara' },
+  Trabajo: { icon: 'work', color: '#3d8bff', description: 'Reuniones, proyectos y equipo' },
+  Finanzas: { icon: 'account_balance', color: '#39ff88', description: 'Bancos, facturas y pagos' },
+  Promociones: { icon: 'local_offer', color: '#ffb020', description: 'Ofertas y marketing' },
+  Personal: { icon: 'favorite', color: '#ff4fd8', description: 'Familia y amigos' },
+  Notificaciones: { icon: 'notifications', color: '#b388ff', description: 'Alertas de apps y servicios' },
+  Spam: { icon: 'report', color: '#ff3860', description: 'Correo no deseado' },
+  Otros: { icon: 'label', color: '#8fa0c8', description: 'Sin categoría clara' },
 };
 
 export function isEmailCategory(value: unknown): value is EmailCategory {

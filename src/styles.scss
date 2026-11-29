@@ -1,68 +1,363 @@
+@use '@angular/material' as mat;
+
+/* ==========================================================================
+   MailSort · tema ciberpunk neón (oscuro y claro)
+   - Los tokens propios (--ink, --panel, --neon-*) se definen por tema.
+   - Los tokens de Angular Material (--mat-sys-*) se reasignan a esa paleta,
+     así todos los componentes de Material heredan el tema sin tocar su CSS.
+   ========================================================================== */
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+        tertiary: mat.$magenta-palette,
+      ),
+      typography: (
+        plain-family: ('IBM Plex Sans', system-ui, sans-serif),
+        brand-family: ('Chakra Petch', 'IBM Plex Sans', sans-serif),
+        bold-weight: 700,
+        medium-weight: 500,
+        regular-weight: 400,
+      ),
+      density: 0,
+    )
+  );
+}
+
 :root {
-  --app-radius: 16px;
+  --app-radius: 2px;
   --app-gap: 1.5rem;
   --app-max-width: 1200px;
+  --cut: 14px;
+  --font-display: 'Chakra Petch', 'IBM Plex Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  // Texto de acento: en oscuro el neón se usa tal cual; en claro se oscurece para mantener contraste.
+  --accent-text-pct: 100%;
+  --accent-text-base: #000;
 }
 
+/* ---------- Tema oscuro: "Noche en la ciudad" ---------- */
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #07050f;
+  --panel: #0f0c1f;
+  --panel-2: #151130;
+  --panel-3: #1d1745;
+  --edge: #2d2562;
+  --ink: #ece8ff;
+  --ink-dim: #a39cd4;
+  --neon-1: #00f0ff; // cian
+  --neon-2: #ff2bd6; // magenta
+  --neon-3: #fcee09; // amarillo ácido
+  --neon-glow: rgba(0, 240, 255, 0.55);
+  --neon-glow-2: rgba(255, 43, 214, 0.5);
+  --bg-glow-1: rgba(255, 43, 214, 0.14);
+  --bg-glow-2: rgba(0, 240, 255, 0.11);
+  --grid: rgba(120, 110, 255, 0.07);
+  --scanlines: rgba(255, 255, 255, 0.022);
+  --ok: #39ff88;
+  --warn: #fcee09;
+  --danger: #ff3860;
+
+  --mat-sys-primary: #00f0ff;
+  --mat-sys-on-primary: #02161a;
+  --mat-sys-primary-container: #0a3a44;
+  --mat-sys-on-primary-container: #b9fbff;
+  --mat-sys-secondary: #ff2bd6;
+  --mat-sys-on-secondary: #20001a;
+  --mat-sys-secondary-container: #4a1042;
+  --mat-sys-on-secondary-container: #ffd2f6;
+  --mat-sys-tertiary: #fcee09;
+  --mat-sys-on-tertiary: #1e1b00;
+  --mat-sys-tertiary-container: #3d3a06;
+  --mat-sys-on-tertiary-container: #fff9a8;
+  --mat-sys-error: #ff3860;
+  --mat-sys-on-error: #fff;
+  --mat-sys-error-container: #4d1020;
+  --mat-sys-on-error-container: #ffd6de;
+  --mat-sys-background: #07050f;
+  --mat-sys-on-background: #ece8ff;
+  --mat-sys-surface: #0f0c1f;
+  --mat-sys-on-surface: #ece8ff;
+  --mat-sys-surface-variant: #1d1745;
+  --mat-sys-on-surface-variant: #a39cd4;
+  --mat-sys-surface-dim: #07050f;
+  --mat-sys-surface-bright: #231c52;
+  --mat-sys-surface-container-lowest: #07050f;
+  --mat-sys-surface-container-low: #0b0918;
+  --mat-sys-surface-container: #151130;
+  --mat-sys-surface-container-high: #1b1640;
+  --mat-sys-surface-container-highest: #241d52;
+  --mat-sys-outline: #6a5fc0;
+  --mat-sys-outline-variant: #2d2562;
+  --mat-sys-inverse-surface: #ece8ff;
+  --mat-sys-inverse-on-surface: #0f0c1f;
+  --mat-sys-inverse-primary: #00707a;
+  --mat-sys-surface-tint: #00f0ff;
+}
+
+/* ---------- Tema claro: "Neón de día" ---------- */
+html[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f2f0fc;
+  --panel: #ffffff;
+  --panel-2: #f6f4ff;
+  --panel-3: #e9e5fa;
+  --edge: #cfc7ee;
+  --ink: #15102e;
+  --ink-dim: #565078;
+  --neon-1: #007a92;
+  --neon-2: #c2008f;
+  --neon-3: #8a6d00;
+  --neon-glow: rgba(0, 150, 175, 0.28);
+  --neon-glow-2: rgba(194, 0, 143, 0.24);
+  --bg-glow-1: rgba(255, 43, 214, 0.1);
+  --bg-glow-2: rgba(0, 200, 230, 0.12);
+  --grid: rgba(90, 70, 200, 0.07);
+  --scanlines: transparent;
+  --ok: #0a7a3c;
+  --warn: #8a6d00;
+  --danger: #c4122f;
+  --accent-text-pct: 58%;
+
+  --mat-sys-primary: #007a92;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #c9f4fb;
+  --mat-sys-on-primary-container: #00323b;
+  --mat-sys-secondary: #c2008f;
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-secondary-container: #ffd8f1;
+  --mat-sys-on-secondary-container: #4a0036;
+  --mat-sys-tertiary: #8a6d00;
+  --mat-sys-on-tertiary: #ffffff;
+  --mat-sys-tertiary-container: #fff3b0;
+  --mat-sys-on-tertiary-container: #3a2d00;
+  --mat-sys-error: #c4122f;
+  --mat-sys-on-error: #ffffff;
+  --mat-sys-error-container: #ffdadf;
+  --mat-sys-on-error-container: #4d0010;
+  --mat-sys-background: #f2f0fc;
+  --mat-sys-on-background: #15102e;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-on-surface: #15102e;
+  --mat-sys-surface-variant: #e9e5fa;
+  --mat-sys-on-surface-variant: #565078;
+  --mat-sys-surface-dim: #dcd8f0;
+  --mat-sys-surface-bright: #ffffff;
+  --mat-sys-surface-container-lowest: #ffffff;
+  --mat-sys-surface-container-low: #f6f4ff;
+  --mat-sys-surface-container: #efecfb;
+  --mat-sys-surface-container-high: #e9e5fa;
+  --mat-sys-surface-container-highest: #e0dbf6;
+  --mat-sys-outline: #7a72a8;
+  --mat-sys-outline-variant: #cfc7ee;
+  --mat-sys-inverse-surface: #15102e;
+  --mat-sys-inverse-on-surface: #f2f0fc;
+  --mat-sys-inverse-primary: #00f0ff;
+  --mat-sys-surface-tint: #007a92;
+}
+
+/* ---------- Formas y botones: esquinas casi rectas, borde con brillo ---------- */
+html[data-theme] {
+  --mat-button-filled-container-shape: 3px;
+  --mat-button-outlined-container-shape: 3px;
+  --mat-button-text-container-shape: 3px;
+  --mat-button-tonal-container-shape: 3px;
+  --mat-form-field-outlined-container-shape: 3px;
+  --mat-menu-container-shape: 4px;
+  --mat-snack-bar-container-shape: 3px;
+}
+
+/* ---------- Base ---------- */
 html,
 body {
-  height: 100%;
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-  font-family: Roboto, 'Helvetica Neue', sans-serif;
-  background: var(--mat-sys-surface-container-low);
-  color: var(--mat-sys-on-surface);
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 {
+// Fondo fijo: rejilla + resplandores en las esquinas.
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52rem 36rem at 105% -8%, var(--bg-glow-1), transparent 62%),
+    radial-gradient(48rem 34rem at -8% 108%, var(--bg-glow-2), transparent 62%),
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 44px;
+}
+
+// Líneas de barrido muy sutiles (solo tema oscuro).
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, var(--scanlines) 0 1px, transparent 1px 3px);
+}
+
+h1,
+h2,
+h3 {
   margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: 0.015em;
+}
+
+a {
+  color: var(--mat-sys-primary);
 }
 
 .muted {
-  color: var(--mat-sys-on-surface-variant);
+  color: var(--ink-dim);
 }
 
+::selection {
+  background: var(--neon-2);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--neon-2);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+
+/* ---------- Panel con esquinas cortadas y borde neón ----------
+   El borde es una capa recortada (::before) y el relleno otra, 1px más pequeña (::after).
+   Así el borde también sigue el corte diagonal, cosa que `border` no puede hacer. */
+.panel,
 .surface-card {
-  background: var(--mat-sys-surface);
-  border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: var(--app-radius);
+  --chamfer: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+  --panel-edge: var(--edge);
+  position: relative;
+  isolation: isolate;
   padding: 1.25rem;
+  transition: filter 160ms ease;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    clip-path: var(--chamfer);
+    pointer-events: none;
+  }
+
+  &::before {
+    inset: 0;
+    z-index: -2;
+    background: var(--panel-edge);
+    transition: background 160ms ease;
+  }
+
+  &::after {
+    inset: 1px;
+    z-index: -1;
+    background: linear-gradient(155deg, var(--panel), var(--panel-2));
+  }
 }
 
+.panel-interactive {
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    --panel-edge: var(--neon-1);
+    filter: drop-shadow(0 0 7px var(--neon-glow));
+  }
+}
+
+/* ---------- Avisos ---------- */
 .banner {
   margin: 0 0 1rem;
   padding: 0.75rem 1rem;
-  border-radius: 12px;
+  border-left: 3px solid var(--banner-color, var(--neon-1));
+  background: color-mix(in srgb, var(--banner-color, var(--neon-1)) 12%, transparent);
+  color: var(--ink);
   font-size: 0.875rem;
 
   &.banner-info {
-    background: var(--mat-sys-secondary-container);
-    color: var(--mat-sys-on-secondary-container);
+    --banner-color: var(--neon-1);
   }
 
   &.banner-error {
-    background: var(--mat-sys-error-container);
-    color: var(--mat-sys-on-error-container);
+    --banner-color: var(--danger);
   }
 }
 
 .snack-success {
-  --mat-snack-bar-container-color: #1b5e20;
-  --mat-snack-bar-supporting-text-color: #fff;
-  --mat-snack-bar-button-color: #c8e6c9;
+  --mat-snack-bar-container-color: #04210f;
+  --mat-snack-bar-supporting-text-color: #b6ffd2;
+  --mat-snack-bar-button-color: #39ff88;
+  border-left: 3px solid #39ff88;
 }
 
 .snack-error {
-  --mat-snack-bar-container-color: #b3261e;
-  --mat-snack-bar-supporting-text-color: #fff;
-  --mat-snack-bar-button-color: #ffdad6;
+  --mat-snack-bar-container-color: #2a0610;
+  --mat-snack-bar-supporting-text-color: #ffd6de;
+  --mat-snack-bar-button-color: #ff7088;
+  border-left: 3px solid #ff3860;
+}
+
+/* ---------- Botones de Material con brillo neón ---------- */
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mat-mdc-button {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.mat-mdc-unelevated-button:not(:disabled) {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--mat-sys-primary) 75%, transparent), 0 0 14px -3px var(--neon-glow);
+  transition: box-shadow 160ms ease;
+
+  &:hover {
+    box-shadow: 0 0 0 1px var(--mat-sys-primary), 0 0 20px -1px var(--neon-glow);
+  }
+}
+
+.mat-mdc-outlined-button:not(:disabled) {
+  --mat-button-outlined-outline-color: color-mix(in srgb, var(--mat-sys-primary) 55%, transparent);
+  --mat-button-outlined-label-text-color: var(--mat-sys-primary);
+
+  &:hover {
+    --mat-button-outlined-outline-color: var(--mat-sys-primary);
+    box-shadow: 0 0 12px -3px var(--neon-glow);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
